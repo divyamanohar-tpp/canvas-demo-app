@@ -5,7 +5,7 @@ on:
     branches: [master]
 
 jobs:
-  test:
+  devassure:
     runs-on: self-hosted
     steps:
       - name: Checkout code
