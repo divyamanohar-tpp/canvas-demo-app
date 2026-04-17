@@ -3,13 +3,11 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 type BoardRow = { id: string; name: string; updatedAt?: number };
-type BoardTemplate = "blank" | "flowchart" | "wireframe" | "mindmap";
 
 export function HomePage() {
   const [boards, setBoards] = useState<BoardRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState("New board");
-  const [template, setTemplate] = useState<BoardTemplate>("blank");
   const navigate = useNavigate();
 
   const refresh = useCallback(async () => {
@@ -26,7 +24,7 @@ export function HomePage() {
     const r = await fetch("/api/boards", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name.trim() || "Untitled board", template }),
+      body: JSON.stringify({ name: name.trim() || "Untitled board" }),
     });
     if (!r.ok) return;
     const b = await r.json();
@@ -95,33 +93,6 @@ export function HomePage() {
         >
           Create board
         </button>
-        <label
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            color: "var(--muted)",
-            fontSize: 13,
-          }}
-        >
-          Template
-          <select
-            value={template}
-            onChange={(e) => setTemplate(e.target.value as BoardTemplate)}
-            style={{
-              padding: "10px 12px",
-              borderRadius: 10,
-              border: "1px solid var(--border)",
-              background: "var(--bg-elevated)",
-              color: "var(--text)",
-            }}
-          >
-            <option value="blank">Blank</option>
-            <option value="flowchart">Flowchart</option>
-            <option value="wireframe">Wireframe</option>
-            <option value="mindmap">Mind map</option>
-          </select>
-        </label>
       </div>
 
       <h2 style={{ fontSize: "1rem", color: "var(--muted)", marginBottom: 16 }}>Your boards</h2>
