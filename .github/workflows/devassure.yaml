@@ -17,7 +17,6 @@ jobs:
         uses: devassure-ai/devassure-action@v1
         with:
           command: test
-          debug: true
           headless: true
           archive: ./test-reports
         env:
