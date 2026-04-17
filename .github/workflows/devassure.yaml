@@ -13,12 +13,12 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.head_ref || github.ref_name }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
       - name: Run DevAssure test
         uses: devassure-ai/devassure-action@v1
         with:
           command: test
+          debug: true
+          headless: true
+          archive: ./test-reports
         env:
           DEVASSURE_TOKEN: ${{ secrets.DEVASSURE_TOKEN }}
